@@ -6,6 +6,9 @@ RUN apk add --no-cache --virtual .tmp-packeges build-base \
 
 RUN apk add --no-cache git
 
+# Upgrade OpenSSL to fix CVE-2026-121482, CVE-2026-84786, and CVE-2026-107494
+RUN apk upgrade --no-cache openssl
+
 RUN mkdir /app
 COPY requirements.txt /app/
 RUN pip install -r /app/requirements.txt
