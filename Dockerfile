@@ -8,6 +8,8 @@ RUN apk add --no-cache git
 
 # Upgrade OpenSSL to fix CVE-2026-107493 and CVE-2026-124709
 RUN apk add --no-cache openssl=3.5.10-r0
+# Upgrade busybox to fix CVE-2026-140044
+RUN apk upgrade --no-cache busybox
 
 RUN mkdir /app
 COPY requirements.txt /app/
