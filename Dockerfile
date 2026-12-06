@@ -1,6 +1,7 @@
 FROM python:3.12-alpine
 
-RUN apk add --no-cache --virtual .tmp-packeges build-base \
+RUN apk upgrade --no-cache && \
+    apk add --no-cache --virtual .tmp-packeges build-base \
     && pip install dumb-init==1.2.5\
     && apk del .tmp-packeges
 
