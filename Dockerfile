@@ -6,6 +6,8 @@ RUN apk add --no-cache --virtual .tmp-packeges build-base \
 
 RUN apk add --no-cache git
 
+# Upgrade zlib to fix CVE-2026-4738
+RUN apk upgrade --no-cache zlib
 # Upgrade OpenSSL to fix CVE-2026-107493 and CVE-2026-124709
 RUN apk add --no-cache openssl=3.5.10-r0
 # Upgrade busybox to fix CVE-2026-140044
