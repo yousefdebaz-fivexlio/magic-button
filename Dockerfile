@@ -6,6 +6,9 @@ RUN apk add --no-cache --virtual .tmp-packeges build-base \
 
 RUN apk add --no-cache git
 
+# Upgrade zlib to fix CVE-2026-4738
+RUN apk upgrade --no-cache zlib
+
 RUN mkdir /app
 COPY requirements.txt /app/
 RUN pip install -r /app/requirements.txt
