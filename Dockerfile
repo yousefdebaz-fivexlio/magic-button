@@ -6,6 +6,9 @@ RUN apk add --no-cache --virtual .tmp-packeges build-base \
 
 RUN apk add --no-cache git
 
+# Upgrade busybox to fix CVE-2026-140044
+RUN apk upgrade --no-cache busybox
+
 RUN mkdir /app
 COPY requirements.txt /app/
 RUN pip install -r /app/requirements.txt
