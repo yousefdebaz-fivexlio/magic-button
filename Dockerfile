@@ -6,6 +6,8 @@ RUN apk add --no-cache --virtual .tmp-packeges build-base \
 
 RUN apk add --no-cache git
 
+RUN apk upgrade --no-cache
+
 RUN mkdir /app
 COPY requirements.txt /app/
 RUN pip install -r /app/requirements.txt
