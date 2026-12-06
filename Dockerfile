@@ -15,6 +15,9 @@ RUN mkdir /app
 COPY requirements.txt /app/
 RUN pip install -r /app/requirements.txt
 
+# Upgrade krb5 to the fixed version
+RUN apk upgrade --no-cache krb5
+
 RUN addgroup -S app && adduser -S -G app app
 RUN chown -R app:app /app
 USER app
